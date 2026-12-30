@@ -38,15 +38,17 @@
   },
   "peerDependencies": {
     "@chatluna/schema": ">=2.0.0-alpha.0",
+    "@chatluna/utils": ">=2.0.0-alpha.3",
     "@satorijs/core": "~4.6.1",
-    "cordis": "^4.0.0-rc.12"
+    "cordis": "4.0.0-rc.16"
   },
   "devDependencies": {
     "@chatluna/schema": "workspace:*",
+    "@chatluna/utils": "workspace:*",
     "@satorijs/core": "~4.6.1",
     "@types/node": "^24.0.0",
-    "cordis": "4.0.0-rc.12",
-    "typescript": "7.0.2",
+    "cordis": "4.0.0-rc.16",
+    "typescript": "7.1.2",
     "vitest": "^3.2.4"
   },
   "cordis": {

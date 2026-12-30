@@ -1,3 +1,4 @@
+import { loggerOf } from '@chatluna/utils'
 import { createRequire } from 'node:module'
 import { readdirSync, readFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
@@ -190,7 +191,7 @@ export default class Takumi extends Service {
       const fonts = await Promise.all(missing.map(async (subset) => ({ name: subset.name, data: await readFile(subset.path) })))
       await engine.renderer.loadFonts(fonts, this.lifetime.signal)
       for (const subset of missing) engine.loaded.add(subset.name)
-      this.ctx.logger.debug('Loaded %d font subsets, %d in total', missing.length, engine.loaded.size)
+      loggerOf(this.ctx).debug('Loaded %d font subsets, %d in total', missing.length, engine.loaded.size)
     })
     this.fontLoading = task.catch(() => {})
     await task
@@ -206,7 +207,7 @@ export default class Takumi extends Service {
           return { src, data: await fetch(src) }
         } catch {
           signal.throwIfAborted()
-          this.ctx.logger.debug('Image resource unavailable')
+          loggerOf(this.ctx).debug('Image resource unavailable')
           return { src, data: placeholder }
         }
       })))

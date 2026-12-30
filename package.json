@@ -1,6 +1,6 @@
 {
   "name": "chatluna-plugin-takumi",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Takumi 图片渲染服务：共享字体与渲染器，供其他插件把 HTML 渲染为 PNG 等图片",
   "type": "module",
   "license": "MIT",

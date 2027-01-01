@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sor85/chatluna-plugin-takumi.git"
+    "url": "git+https://github.com/sor85-chatluna-plugins/chatluna-plugin-takumi.git"
   },
-  "homepage": "https://github.com/Sor85/chatluna-plugin-takumi#readme",
+  "homepage": "https://github.com/sor85-chatluna-plugins/chatluna-plugin-takumi#readme",
   "bugs": {
-    "url": "https://github.com/Sor85/chatluna-plugin-takumi/issues"
+    "url": "https://github.com/sor85-chatluna-plugins/chatluna-plugin-takumi/issues"
   },
   "keywords": ["chatluna-plugin", "takumi", "render", "image"],
   "main": "lib/index.js",

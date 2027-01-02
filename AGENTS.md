@@ -7,8 +7,7 @@ ChatLuna v2 的 Takumi 图片渲染服务插件，提供 `ctx.takumi`，让多�
 - 当前目录是唯一源码，单向同步到 ChatLuna v2 的 `external/takumi`；禁止直接编辑运行副本。
 - 源码不安装依赖、不生成锁文件。执行 `node scripts/sync-to-v2.mjs --once`；宿主默认 `../../chatluna-v2-mirror`，可通过 `CHATLUNA_V2_ROOT` 指定。
 - 首次同步或依赖变化后在宿主执行 `yarn install`；构建执行 `yarn yakumo build takumi`。在宿主插件目录执行 `yarn typecheck`、`yarn test`。
-- 发布到 npm 由 GitHub Actions 完成：推送 `v<版本>` 标签触发 `.github/workflows/publish.yml`，流程在 `sor85-chatluna-plugins/plugin-ci`。发版在 `CHANGELOG.md` 写「## 未发布」段落并提交推送后，运行 `node ../plugin-ci/scripts/release.mjs .`。`scripts/publish.mjs` 只用于 `--dry-run` 演练或 Actions 不可用时的应急发布：它发布后也会推送标签，会再触发一次 Actions 并因版本已存在而失败。
-- 发布用 `node scripts/publish.mjs`（`--dry-run` 演练，`--otp=<验证码>` 两步验证）：要求工作区干净、提交已推送、`v<版本>` tag 不存在；发布前清空副本 `lib` 与 `tsconfig.tsbuildinfo`，`yarn pack` 后解压再 `npm publish`。
+- 发布到 npm 由 GitHub Actions 完成：推送 `v<版本>` 标签触发 `.github/workflows/publish.yml`，流程在 `sor85-chatluna-plugins/plugin-ci`。发版在 `CHANGELOG.md` 写「## 未发布」段落并提交推送后，运行 `node ../plugin-ci/scripts/release.mjs .`。只演练不发布时，在 Actions 页面手动运行该工作流。
 - 不自行创建分支、提交或发布。
 
 ## 约定

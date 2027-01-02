@@ -1,0 +1,19 @@
+name: publish
+
+# 推送 v<版本号> 标签时构建、测试并发布到 npm；手动运行只演练，不发布。
+# npm 的 Trusted Publisher 绑定本仓库和这个文件名，改名后要重新授权。
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    uses: sor85-chatluna-plugins/plugin-ci/.github/workflows/publish.yml@main
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      publish: ${{ github.event_name == 'push' }}
